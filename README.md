@@ -1,50 +1,33 @@
-# ClipForge – YouTube Video Trimmer
+# 🎬 ClipForge – YouTube Video Trimmer
 
-A Manifest V3 Chrome Extension that lets you select a start and end timestamp on a YouTube video, capture that segment in real time using Chrome's `tabCapture` API and an offscreen `MediaRecorder`, preview the clip, download it as WebM, or export it inside a ZIP archive.
+**ClipForge** is a lightweight Chrome extension that allows users to capture and trim YouTube video segments using custom timestamps and export clips in WebM and ZIP formats.
 
-> **Important:** Capture happens in **real time** and requires the YouTube video to play. ClipForge does **not** extract protected media streams or bypass DRM, authentication, or YouTube download protections. Only capture content you own or have explicit permission to record.
+## ✨ Features
 
-## Features
+- 🎥 Detects the currently playing YouTube video.
+- ⏱️ Custom start and end timestamps (HH:MM:SS).
+- 🎚️ Interactive timeline selection.
+- ✂️ Capture selected video segments in real time.
+- ▶️ Preview captured clips.
+- 📥 Download clips in WebM format.
+- 📦 Export clips as ZIP files.
+- 🎨 Clean and user-friendly interface.
 
-- **YouTube Video Detection:** Automatically detects active YouTube video tabs, title, URL, current time, and duration.
-- **Timeline Selection:** Start and end `HH:MM:SS` inputs, visual range markers, playhead indicator, quick "Set Start/End = Current" buttons, and full range validation.
-- **Real-Time Tab Capture:** Uses `chrome.tabCapture.getMediaStreamId`, an MV3 Offscreen Document, and `MediaRecorder` to capture video and audio into WebM while keeping tab audio audible.
-- **Automatic Stop & Progress:** Monitors playback and stops automatically at the selected end timestamp, reporting real elapsed progress.
-- **Clip Preview & WebM Download:** Stores the captured clip in IndexedDB (no `chrome.storage` quota issues) for instant preview and one-click WebM download with a sanitized filename.
-- **ZIP Export (JSZip):** Generates a ZIP archive locally with no remote dependencies:
-  ```
-  ClipForge_Export/
-      trimmed_video.webm
-      clip_metadata.json
-      README.txt
-  ```
+## 🛠️ Tech Stack
 
-## Installation
+- HTML5
+- CSS3
+- JavaScript
+- Chrome Extension Manifest V3
+- Chrome TabCapture API
+- JSZip
 
-1. Open Google Chrome and navigate to `chrome://extensions`.
-2. Enable **Developer mode** using the toggle in the top-right corner.
-3. Click **Load unpacked**.
-4. Select the `ClipForge` folder (`c:\Users\Admin\Desktop\ClipForge`).
-5. Pin **ClipForge** to your toolbar for quick access.
+## 📂 Project Structure
 
-## Usage
-
-1. Open a YouTube video (`youtube.com/watch`, `youtube.com/shorts/`, or `youtube.com/live/`).
-2. Click the **ClipForge** extension icon.
-3. Enter your **Start** and **End** timestamps in `HH:MM:SS` format (or use the quick buttons).
-4. Click **Trim Video**. ClipForge will seek to the start timestamp, begin real-time capture, and stop automatically at the end timestamp.
-5. Preview the captured clip inside the popup.
-6. Click **Download WebM** to save the video file, or **Download ZIP** to export the archive with metadata and `README.txt`.
-
-## Project Structure
-
-```
+```text
 ClipForge/
-├── manifest.json
-├── popup/
-│   ├── popup.html
-│   ├── popup.css
-│   └── popup.js
+├── assets/
+│   └── icons/
 ├── background/
 │   └── service-worker.js
 ├── content/
@@ -52,25 +35,59 @@ ClipForge/
 ├── offscreen/
 │   ├── offscreen.html
 │   └── offscreen.js
+├── popup/
+│   ├── popup.css
+│   ├── popup.html
+│   └── popup.js
 ├── utils/
 │   ├── jszip.min.js
 │   ├── timeline.js
 │   └── zip-generator.js
-├── assets/
-│   └── icons/
-│       ├── icon16.png
-│       ├── icon32.png
-│       ├── icon48.png
-│       └── icon128.png
-└── README.md
+├── manifest.json
+├── README.md
+└── .gitignore
 ```
 
-## Permissions
+## 🚀 Installation
 
-- `activeTab` – Access the active tab when the user invokes ClipForge.
-- `scripting` – Inject the content script if it is not already present on a YouTube tab.
-- `storage` – Persist lightweight recording state and progress.
-- `tabCapture` – Capture the active tab's video and audio stream with user action.
-- `offscreen` – Run `MediaRecorder` in an MV3 offscreen document.
-- `downloads` – Save the trimmed WebM video and exported ZIP archive.
-- Host permissions for `youtube.com`, `m.youtube.com`, and `youtu.be`.
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/MaheshBabuDoparthi/ClipForge.git
+   ```
+
+2. Open Google Chrome.
+3. Navigate to `chrome://extensions/`.
+4. Enable Developer mode.
+5. Click **Load unpacked**.
+6. Select the cloned ClipForge folder.
+7. Open a YouTube video and launch ClipForge.
+
+## 📖 How to Use
+
+1. Open a YouTube video.
+2. Click the ClipForge extension icon.
+3. Set your start and end timestamps.
+4. Click **Trim Video**.
+5. Preview the captured clip.
+6. Download as WebM or ZIP.
+
+## ⚠️ Important
+
+ClipForge captures video in real time using Chrome's TabCapture API. The video must be playing during capture.
+
+Only capture content you own or have permission to record.
+
+## 🎯 Project Goal
+
+To provide a simple and convenient browser-based video trimming experience without requiring users to install heavy video editing software.
+
+## 👨‍💻 Developer
+
+**Mahesh Babu**
+
+GitHub: [@MaheshBabuDoparthi](https://github.com/MaheshBabuDoparthi)
+
+---
+
+⭐ If you find ClipForge useful, consider starring this repository!
