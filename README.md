@@ -12,7 +12,16 @@
 - 📥 Download clips in WebM format.
 - 📦 Export clips as ZIP files.
 - 🎨 Clean and user-friendly interface.
+## 📸 Screenshots
 
+### Extension Popup
+![Extension Popup](screenshots/extension-popup.png)
+
+### Timeline Selection
+![Timeline Selection](screenshots/timeline-selection.png)
+
+### Clip Preview
+![Clip Preview](screenshots/clip-preview.png)
 ## 🛠️ Tech Stack
 
 - HTML5
