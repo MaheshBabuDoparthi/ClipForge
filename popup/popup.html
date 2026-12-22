@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipForge – YouTube Video Trimmer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 1. Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">ClipForge</h1>
+          <p class="subtitle">YouTube Video Trimmer</p>
+        </div>
+      </div>
+      <span id="statusBadge" class="badge badge-idle">Ready</span>
+    </header>
+
+    <!-- 2. Detected Video Info -->
+    <section class="card video-card">
+      <div class="card-label">Detected Video</div>
+      <div id="videoTitle" class="video-title">Detecting active tab...</div>
+      <div class="video-meta">
+        <span>Duration: <strong id="videoDuration">--:--:--</strong></span>
+        <span>Current: <strong id="videoCurrent">--:--:--</strong></span>
+      </div>
+    </section>
+
+    <!-- 3. Error / Info Banner -->
+    <div id="errorBanner" class="banner banner-error hidden" role="alert"></div>
+    <div id="infoBanner" class="banner banner-info hidden" role="status"></div>
+
+    <!-- 4. Timeline Selection -->
+    <section class="card" id="timelineSection">
+      <div class="card-header">
+        <span class="card-label">Timeline Selection</span>
+        <span class="selected-duration">Selected: <strong id="selectedDuration">00:00:00</strong></span>
+      </div>
+
+      <div class="timeline-track-wrap">
+        <div class="timeline-track" id="timelineTrack">
+          <div class="timeline-range" id="timelineRange"></div>
+          <div class="timeline-playhead" id="timelinePlayhead"></div>
+          <div class="timeline-marker marker-start" id="startMarker" title="Start Marker"></div>
+          <div class="timeline-marker marker-end" id="endMarker" title="End Marker"></div>
+        </div>
+      </div>
+
+      <div class="inputs-row">
+        <label class="time-field">
+          <span>Start (HH:MM:SS)</span>
+          <input id="startTimeInput" type="text" value="00:00:00" placeholder="00:00:00" spellcheck="false" />
+        </label>
+        <label class="time-field">
+          <span>End (HH:MM:SS)</span>
+          <input id="endTimeInput" type="text" value="00:00:10" placeholder="00:00:10" spellcheck="false" />
+        </label>
+      </div>
+
+      <div class="quick-actions">
+        <button id="useCurrentStartBtn" class="btn-ghost" type="button">Set Start = Current</button>
+        <button id="useCurrentEndBtn" class="btn-ghost" type="button">Set End = Current</button>
+      </div>
+    </section>
+
+    <!-- 5. Real-time capture notice -->
+    <p class="notice">
+      Capture happens in <strong>real time</strong> using Chrome's <code>tabCapture</code> API and requires the video to play. Only record content you own or have permission to capture.
+    </p>
+
+    <!-- 6. Trim / Stop Button & Progress -->
+    <section class="actions">
+      <button id="trimBtn" class="btn btn-primary" type="button" disabled>
+        Trim Video
+      </button>
+      <button id="stopBtn" class="btn btn-danger hidden" type="button">
+        Stop Capture
+      </button>
+    </section>
+
+    <section id="progressSection" class="card progress-card hidden">
+      <div class="progress-header">
+        <span id="progressLabel">Recording clip...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- 7. Video Preview & Exports -->
+    <section id="previewSection" class="card preview-card hidden">
+      <div class="card-header">
+        <span class="card-label">Clip Preview</span>
+        <span id="clipSizeLabel" class="clip-size">-- MB</span>
+      </div>
+      <video id="previewVideo" class="preview-video" controls playsinline></video>
+      <div class="export-row">
+        <button id="downloadWebmBtn" class="btn btn-secondary" type="button">
+          Download WebM
+        </button>
+        <button id="downloadZipBtn" class="btn btn-accent" type="button">
+          Download ZIP
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Local JSZip bundle (no remote scripts allowed in MV3) -->
+  <script src="../utils/jszip.min.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
